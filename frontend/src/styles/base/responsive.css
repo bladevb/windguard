@@ -1,0 +1,559 @@
+/* ===================================
+   Windguard Design System - Responsive Design
+   =================================== */
+
+@media (max-width: 768px) {
+  /* Dashboard */
+  .dashboard {
+    padding: var(--spacing-md) 0 !important; /* Remove horizontal padding from outer dashboard */
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    align-items: stretch;
+    padding: var(--spacing-md) var(--spacing-sm) !important; /* Header keeps tiny side breathing room */
+  }
+
+  .dashboard-container {
+    padding: var(--spacing-sm) 0 !important; /* Horizontal space managed by children */
+  }
+
+  .dashboard-header h1 {
+    font-size: var(--font-size-xl);
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .brand-subtitle {
+     font-size: var(--font-size-xl); /* Match h1 size on mobile */
+  }
+
+  .header-controls {
+    display: grid;
+    grid-template-columns: 1fr auto auto; /* Selector (Fill) | Emergency (Icon) | Theme (Icon) */
+    gap: var(--spacing-sm); /* Tighter gap */
+    width: 100%;
+    justify-items: center;
+    align-items: end; /* Align to bottom */
+  }
+  
+  /* Full width items */
+  .connection-status {
+    grid-column: 1 / -1;
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xs);
+    order: 0;
+  }
+
+  /* Specific Items */
+  .controller-interval-selector {
+    grid-column: 1; /* First column */
+    width: 100%;
+    justify-self: stretch;
+    order: 1;
+  }
+
+  /* Row 2 Items: Emergency Icon + Theme Icon */
+  .emergency-button {
+    grid-column: 2; /* Middle column */
+    width: 42px !important; /* Force square */
+    height: 42px;
+    padding: 0 !important; /* Remove padding to center icon */
+    justify-content: center;
+    margin-top: 0;
+    order: 2;
+    min-width: 0 !important;
+  }
+
+  .emergency-button .btn-label {
+    display: none; /* Hide text on mobile */
+  }
+
+  .theme-toggle {
+    grid-column: 3; /* Right column */
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-secondary);
+    align-self: end;
+    order: 3;
+  }
+
+  .theme-toggle:hover {
+      background: var(--bg-hover);
+      border-color: var(--color-info);
+  }
+
+  /* Dashboard Navigation */
+  .dashboard-nav {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  
+  .dashboard-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-tabs {
+    width: max-content; /* Force scroll trigger */
+    padding: 0 var(--spacing-sm);
+  }
+
+  .nav-tab {
+    padding: var(--spacing-md) var(--spacing-lg);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Grids */
+  .systems-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-stats {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); /* Optimized for 320px screens */
+    gap: var(--spacing-sm);
+  }
+
+  .profiles-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .profile-card {
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* System Cards */
+  .system-card {
+    margin: var(--spacing-sm) 0; /* Vertical margin only, horizontal fills parent */
+    padding: var(--spacing-md);  /* Tighter internal padding */
+    max-width: 100% !important;   /* Allow card to fill viewport width */
+    width: 100%;
+    overflow: hidden;             /* Prevent internal content from expanding card */
+    box-sizing: border-box;
+  }
+
+  .system-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+
+  /* Fan Controls - Mobile Overflow Fix */
+  .system-section {
+    overflow: hidden;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .fans-list {
+    overflow: hidden;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .fan-item {
+    max-width: 100%;
+    width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .fan-header {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .fan-info {
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  .fan-title {
+    overflow: hidden;
+  }
+
+  .fan-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  .speed-display {
+    flex-shrink: 0;
+  }
+
+  .fan-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-sm);
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .fan-control-row {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .control-label {
+    min-width: 80px;
+    max-width: 80px;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .fan-dropdown {
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12px;
+    box-sizing: border-box;
+  }
+
+  /* Fan Profiles */
+  .fan-profiles-section {
+    padding: 0 !important; /* Remove section padding, container handles it */
+    background: transparent; /* Seamless look on mobile */
+    box-shadow: none;
+  }
+
+  .fan-profile-manager {
+    padding: var(--spacing-md) 0; /* Only vertical padding */
+  }
+
+  .profile-manager-header {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    align-items: stretch;
+    padding: var(--spacing-md);
+  }
+
+  .profile-stats {
+    grid-template-columns: repeat(2, 1fr); /* 2x2 grid instead of 4 rows */
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .profile-stats .stat-card {
+    padding: var(--spacing-md);
+  }
+
+  .profile-stats .stat-value {
+    font-size: var(--font-size-xl);
+  }
+
+  .profile-stats .stat-label {
+    font-size: 10px;
+  }
+
+  /* Profile Card Refinement */
+  .profile-curve-preview {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .range-box {
+    padding: var(--spacing-md);
+    gap: var(--spacing-xs);
+    justify-content: space-around;
+  }
+
+  .range-label {
+    font-size: 9px;
+  }
+
+  .range-value {
+    font-size: 12px;
+  }
+
+  .chart-controls {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    align-items: stretch;
+  }
+
+  .curve-info {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+  }
+
+  .fan-curve-chart svg {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Editor Overlay Stacking */
+  .fan-profile-editor-overlay {
+    padding: var(--spacing-sm) !important; /* Restore breathing room */
+  }
+
+  .fan-profile-editor {
+    margin: 0 auto !important;
+    width: 95vw !important;
+    height: 95vh !important;
+    max-height: 95vh !important;
+    border-radius: var(--radius-lg) !important;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: var(--shadow-2xl);
+  }
+
+  .editor-header {
+    padding: var(--spacing-sm) var(--spacing-md) !important;
+  }
+
+  .editor-body {
+    flex-direction: column;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .editor-sidebar {
+    width: 100% !important;
+    border-left: none;
+    border-top: 1px solid var(--border-color);
+    order: 2; /* Sidebar below the chart */
+    padding: var(--spacing-md) !important;
+  }
+
+  .editor-main {
+    padding: var(--spacing-md) !important;
+    order: 1;
+  }
+
+  .editor-footer {
+    padding: var(--spacing-md) !important;
+  }
+
+  .curve-editor {
+    grid-template-columns: 1fr;
+  }
+
+  .curve-chart, .chart-container {
+    min-height: 250px;
+  }
+
+  /* Form Rows */
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Preset Cards */
+  .preset-cards {
+    grid-template-columns: 1fr;
+  }
+
+  /* Detail Row */
+  .detail-row {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+
+  /* Deployment Page */
+  .deployment-page {
+    padding: 0 0 var(--spacing-sm) 0 !important; /* Flattened padding */
+  }
+
+  .fleet-metrics-row {
+    grid-template-columns: 1fr !important; /* Force stack to prevent horizontal squeeze */
+    gap: var(--spacing-sm);
+  }
+
+  .fleet-metric-card {
+    padding: var(--spacing-md);
+    gap: var(--spacing-md);
+    max-width: 100% !important;
+  }
+
+  .deployment-section {
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+  }
+
+  .download-options {
+    grid-template-columns: 1fr !important; /* Single column to prevent cutoff */
+  }
+
+  .installer-card {
+    padding: var(--spacing-md);
+    max-width: 100% !important;
+  }
+
+  .deployment-content-grid {
+    gap: var(--spacing-lg);
+  }
+
+  /* Settings Page */
+  .settings-container {
+    padding: var(--spacing-md) 0 !important; /* Removed horizontal padding to fix "huge margins" */
+    width: 100%;
+  }
+
+  .settings-content {
+    padding: var(--spacing-md) !important; /* Tight internal padding */
+    margin: 0 !important; /* Ensure box touches edges if needed, or very small margin */
+    border-radius: var(--radius-md);
+  }
+
+  .settings-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .settings-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .settings-tab {
+    padding: var(--spacing-md) var(--spacing-lg);
+    flex-shrink: 0;
+  }
+
+  .setting-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-md);
+  }
+
+  .scale-control-wrapper {
+    width: 100%;
+    margin-top: var(--spacing-xs);
+  }
+
+  /* Fix for cutting out Graph Scale / Data Retention buttons */
+  .scale-presets {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    display: flex;
+    justify-content: flex-start; /* Start from left on scroll */
+    padding: 2px;
+  }
+
+  .scale-presets::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scale-preset-btn {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    min-width: unset;
+    flex-shrink: 0; /* Don't squash buttons, force scroll */
+    font-size: 12px;
+  }
+
+  .aesthetics-compact-list {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+
+  .aesthetics-row {
+    flex-direction: column; /* Stack label and picker */
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) !important;
+  }
+
+  /* Center and flip the color picker dropdown on mobile to avoid bottom cutoff */
+  .picker-dropdown {
+    left: 50% !important;
+    right: auto !important;
+    bottom: calc(100% + 12px) !important; /* Open upwards */
+    top: auto !important;
+    transform: translateX(-50%) !important;
+    width: 280px;
+    max-width: calc(100vw - 40px);
+    z-index: 1001;
+  }
+
+  /* Add extra breathing room at the bottom of settings to prevent clipping */
+  .settings-container {
+    padding: var(--spacing-sm);
+    padding-bottom: 120px; 
+  }
+
+  .license-limits {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-sm);
+  }
+
+  .limit-item {
+    padding: var(--spacing-sm);
+  }
+
+  .limit-value {
+    font-size: var(--font-size-lg);
+  }
+
+  /* Fix for Diagnostics Header stacking */
+  .diagnostics-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-md);
+  }
+
+  .diagnostics-title-row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--spacing-sm);
+  }
+
+  .btn-export-all {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Subscription Page */
+  .pricing-cards {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl);
+  }
+
+  .license-limits {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .license-info {
+    padding: var(--spacing-md);
+  }
+
+  .license-input-group {
+    flex-direction: column;
+  }
+
+  /* About Page */
+  .about-info {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .about-links a {
+    padding: var(--spacing-md);
+  }
+}

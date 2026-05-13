@@ -1,0 +1,62 @@
+/* ===================================
+   Windguard Design System - Semantic Tokens
+   These map base tokens to contextual uses
+   =================================== */
+
+:root {
+  /* Backgrounds */
+  --bg-primary: var(--neutral-50);
+  --bg-secondary: var(--neutral-100);
+  --bg-tertiary: var(--neutral-200);
+  --bg-hover: var(--neutral-300);
+  --bg-active: var(--neutral-400);
+  --bg-panels_01: rgba(36, 36, 36, 0.5);
+  --bg-panels_02: rgba(36, 36, 36, 0.96);
+
+  /* Tactical Backgrounds */
+  --bg-gradient-surface: var(--neutral-gradient-surface);
+  --bg-gradient-tactical: var(--neutral-gradient-tactical);
+  --bg-overlay-tactical: var(--neutral-gradient-overlay);
+
+  /* Text Colors */
+  --text-primary: var(--neutral-900);
+  --text-secondary: var(--neutral-700);
+  --text-tertiary: var(--neutral-500);
+
+  /* Border Colors */
+  --border-color: var(--neutral-200);
+  --border-color-dimmed: rgba(255, 255, 255, 0.1);
+  --border-light: var(--neutral-300);
+
+  /* Shadows (using spacing tokens) */
+  --shadow: var(--shadow-sm);
+  --shadow-hover: var(--shadow-md);
+
+  /* Dims, Fades and Transparencies */
+  --solid-dimmed: #dddddd30;
+  --solid-transparent: #00000000;
+}
+
+[data-theme="light"] {
+  /* Backgrounds */
+  --bg-primary: var(--neutral-50);
+  --bg-secondary: var(--neutral-100);
+  --bg-tertiary: var(--neutral-200);
+  --bg-hover: var(--neutral-300);
+  --bg-active: var(--neutral-400);
+  --bg-panels_01: rgba(243, 243, 243, 0.5);
+  --bg-panels_02: rgba(243, 243, 243, 0.96);
+
+  /* Tactical Backgrounds */
+  --bg-gradient-surface: linear-gradient(180deg, var(--neutral-50) 0%, var(--neutral-100) 100%);
+  --bg-gradient-tactical: var(--neutral-gradient-tactical);
+  --bg-overlay-tactical: var(--neutral-gradient-overlay);
+
+  /* Border Colors */
+  --border-color: var(--neutral-200);
+  --border-color-dimmed: rgba(0, 0, 0, 0.05);
+  --border-light: var(--neutral-300);
+
+    /* Dims, Fades and Transparencies */
+  --solid-dimmed: rgba(68, 68, 68, 0.15);
+}

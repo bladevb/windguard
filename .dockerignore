@@ -1,0 +1,70 @@
+# Dependencies
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Build outputs - let Docker build them fresh
+frontend/dist
+backend/dist
+dist
+
+# Development files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+
+# Docker
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# Logs
+logs
+*.log
+
+# Test coverage
+coverage
+.nyc_output
+
+# Temporary files
+tmp
+temp
+*.tmp
+
+# Directories not needed for Docker build (context size reduction)
+agents/
+documentation/
+custom-files/
+samples/
+backups/
+.github/
+
+# Runtime container mounts (DB files, staging) — never used by build
+backend/docker-data/
+
+# Root-level metadata not needed inside the container
+# (LICENSE / LICENSE-COMMERCIAL.md intentionally kept)
+/AGENTS.md
+/CLAUDE.md
+/CLA.md
+/README.md
+/release.json

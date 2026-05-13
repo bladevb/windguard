@@ -1,0 +1,27 @@
+{
+    "$schema": "./build-config.schema.json",
+    "Manufacturer": "Windguard Fan Control",
+    "Product": "Windguard Windows Agent",
+    "UpgradeCode": "08BB88C1-6D1D-476C-98A0-21019082B4F8",
+    "Paths": {
+        "WixBin": "%UserProfile%\\.nuget\\packages\\wixsharp.wix.bin\\3.10.0\\bin",
+        "BuildArtifacts": "publish\\win-x64\\agent\\",
+        "InstallerOutput": "publish\\win-x64\\installer\\",
+        "AppIcon_256": "graphics\\icons\\windguard_icon_256x256_6-fins.ico"
+    },
+    "Filenames": {
+        "AgentExe": "windguard-agent.exe",
+        "AgentUI": "windguard-tray.exe",
+        "InstallerMsi": "windguard-agent-windows_x64.msi",
+        "InstallerExe": "windguard-agent-windows_setup_x64.exe",
+        "ShortName": "Windguard Agent"
+    },
+    "Branding": {
+        "ColorPrimary": "#384569",
+        "ColorSecondary": "#1d2a4d",
+        "BannerFlag": "graphics\\banners\\BannerFlag_128x128.png",
+        "BannerWidth": 72,
+        "BannerHeight": 64,
+        "BannerRightMargin": 16
+    }
+}

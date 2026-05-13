@@ -1,0 +1,107 @@
+/* ===================================
+   Windguard Design System - Color Tokens
+   ===================================
+   
+   PURPOSE: Base color palette definitions only.
+   - Brand colors (primary, accent)
+   - Status colors (success, warning, error, info)
+   - Neutral color scale (50-900)
+   - Temperature status colors
+   
+   For contextual/semantic usage (backgrounds, borders, text),
+   see: semantic.css
+   
+   Dark Mode is Default
+   =================================== */
+
+:root {
+  /* Brand Colors */
+  --color-primary: #2196F3;
+  --color-primary-hover: #1976D2;
+  --color-primary-light: #BBDEFB;
+  --color-primary-dark: #0D47A1;
+
+  /* Status Colors */
+  --color-success: #4CAF50;
+  --color-success-hover: #45a049;
+  --color-warning: #FF9800;
+  --color-warning-hover: #E68900;
+  --color-error: #F44336;
+  --color-error-hover: #D32F2F;
+  --color-info: #2196F3;
+  --color-info-hover: #1976D2;
+
+  /* Neutral Colors - Dark Theme (Default) */
+  --neutral-50: #1a1a1a;
+  --neutral-100: #242424;
+  --neutral-200: #2d2d2d;
+  --neutral-300: #404040;
+  --neutral-400: #505050;
+  --neutral-500: #71717a;
+  --neutral-600: #a1a1aa;
+  --neutral-700: #d4d4d8;
+  --neutral-800: #f4f4f5;
+  --neutral-900: #ffffff;
+
+  /* Tactical Gradients */
+  --neutral-gradient-surface: linear-gradient(180deg, var(--neutral-100) 0%, var(--neutral-50) 100%);
+  --neutral-gradient-overlay: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+  --neutral-gradient-tactical: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+
+  /* Temperature Status Colors - Dark Theme (Default) */
+  --temp-normal-bg: #32ff321a;
+  --temp-normal-border: #4CAF50;
+  --temp-normal-text: #34a33a;
+
+  --temp-caution-bg: #ffc10726;
+  --temp-caution-border: #FFCA28;
+  --temp-caution-text: #FFCA28;
+
+  --temp-warning-bg: #804d00;
+  --temp-warning-border: #FF9800;
+  --temp-warning-text: rgb(230, 81, 0);
+
+  --temp-critical-bg: #873714;
+  --temp-critical-border: #c80f0f;
+  --temp-critical-text: rgb(225, 15, 0);
+
+  /* Dynamic Aesthetics - Controlled by Settings JS */
+  --color-accent-dynamic: var(--color-info);
+  --color-hover-tint-dynamic: var(--color-info);
+}
+
+/* Light Theme Color Overrides */
+[data-theme="light"] {
+  /* Neutral Colors - Light Theme */
+  --neutral-50: #ffffff;
+  --neutral-100: #f4f4f5;
+  --neutral-200: #e4e4e7;
+  --neutral-300: #d4d4d8;
+  --neutral-400: #a1a1aa;
+  --neutral-500: #71717a;
+  --neutral-600: #52525b;
+  --neutral-700: #3f3f46;
+  --neutral-800: #27272a;
+  --neutral-900: #09090b;
+
+  /* Tactical Gradients - Light Mode Overrides */
+  --neutral-gradient-overlay: linear-gradient(180deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0) 100%);
+  --neutral-gradient-tactical: linear-gradient(135deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.01) 100%);
+
+  /* Temperature Status Colors - Light Theme */
+  --temp-normal-bg: #E8F5E8;
+  --temp-normal-border: #4CAF50;
+  --temp-normal-text: #2E7D32;
+
+  --temp-caution-bg: #FFFDE7;
+  --temp-caution-border: #FFC107;
+  --temp-caution-text: #F57F17;
+
+  --temp-warning-bg: #ffe6c1;
+  --temp-warning-border: #FF9800;
+  --temp-warning-text: #E65100;
+
+  --temp-critical-bg: #ffd6ca;
+  --temp-critical-border: #ff3c00;
+  --temp-critical-text: #C62828;
+}

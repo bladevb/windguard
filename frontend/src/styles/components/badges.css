@@ -1,0 +1,189 @@
+/* ===================================
+   Windguard Design System - Badges & Status
+   =================================== */
+
+/* Status Badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 2px var(--spacing-sm);
+  border-radius: 12px;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  text-align: center;
+  border: 1px solid transparent;
+}
+
+.status-badge .status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-badge.online {
+  background: color-mix(in srgb, var(--color-success), transparent 90%);
+  border-color: color-mix(in srgb, var(--color-success), transparent 85%);
+  color: var(--color-success);
+}
+
+.status-badge.online .status-dot {
+  animation: status-dot-pulse 2s infinite;
+}
+
+.status-badge.offline {
+  background: color-mix(in srgb, var(--color-error), transparent 95%);
+  border-color: color-mix(in srgb, var(--color-error), transparent 90%);
+  color: color-mix(in srgb, var(--color-error), transparent 20%);
+}
+
+.status-badge.error {
+  background: color-mix(in srgb, var(--color-error), transparent 90%);
+  border-color: color-mix(in srgb, var(--color-error), transparent 85%);
+  color: var(--color-error);
+}
+
+.status-badge.error .status-dot {
+  animation: status-dot-pulse 1s infinite;
+}
+
+.status-badge.installing {
+  background: color-mix(in srgb, var(--color-info), transparent 90%);
+  border-color: color-mix(in srgb, var(--color-info), transparent 85%);
+  color: var(--color-info);
+}
+
+.status-badge.installing .status-dot {
+  animation: status-dot-pulse 0.8s infinite;
+}
+
+.status-badge.read-only {
+  background: color-mix(in srgb, var(--color-warning), transparent 90%);
+  border-color: color-mix(in srgb, var(--color-warning), transparent 85%);
+  color: var(--color-warning);
+}
+
+@keyframes status-dot-pulse {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.2); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Status Indicators */
+.status-indicator {
+  display: inline-block;
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  font-weight: var(--font-weight-medium);
+  padding: 2px var(--spacing-xs);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  white-space: nowrap;
+  max-width: fit-content;
+}
+
+.status-indicator.ok {
+  background-color: var(--temp-normal-bg);
+  color: var(--temp-normal-text);
+  border: 1px solid var(--temp-normal-border);
+}
+
+.status-indicator.caution {
+  background-color: var(--temp-caution-bg);
+  color: var(--temp-caution-text);
+  border: 1px solid var(--temp-caution-border);
+}
+
+.status-indicator.warning {
+  background-color: var(--temp-warning-bg);
+  color: var(--temp-warning-text);
+  border: 1px solid var(--temp-warning-border);
+}
+
+.status-indicator.critical, .status-indicator.error {
+  background-color: var(--temp-critical-bg);
+  color: var(--temp-critical-text);
+  border: 1px solid var(--temp-critical-border);
+}
+
+.status-indicator.stopped {
+  background-color: rgba(158, 158, 158, 0.1);
+  color: var(--text-tertiary);
+  border: 1px solid rgba(158, 158, 158, 0.2);
+}
+
+/* Profile Badges */
+.profile-badges {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.badge.type-custom {
+  background: color-mix(in srgb, var(--text-tertiary), transparent 92%);
+  border-color: color-mix(in srgb, var(--text-tertiary), transparent 85%);
+  color: var(--text-tertiary);
+}
+
+.badge.type-default {
+  background: color-mix(in srgb, var(--color-primary), transparent 92%);
+  border-color: color-mix(in srgb, var(--color-primary), transparent 85%);
+  color: var(--color-primary);
+}
+
+.badge.global {
+  background: color-mix(in srgb, var(--color-success), transparent 92%);
+  border-color: color-mix(in srgb, var(--color-success), transparent 85%);
+  color: var(--color-success);
+}
+
+.badge.active {
+  background: color-mix(in srgb, var(--color-warning), transparent 92%);
+  border-color: color-mix(in srgb, var(--color-warning), transparent 85%);
+  color: var(--color-warning);
+}
+
+/* Read-Only Badge (License Limit) */
+.read-only-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  color: var(--text-tertiary);
+  cursor: help;
+  opacity: 0.6;
+}
+
+.read-only-badge:hover {
+  opacity: 1;
+  color: var(--text-secondary);
+}
+
+/* Read-only card styling */
+.system-card.read-only input:disabled,
+.system-card.read-only button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* For stealth-select dropdowns, only dim the display layer, not the hidden select-engine */
+.system-card.read-only .stealth-select-wrapper {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

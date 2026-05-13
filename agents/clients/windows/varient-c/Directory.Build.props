@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <AssemblyName>windguard-agent</AssemblyName>
+    <Version>0.4.17-dev</Version>
+    <FileVersion>0.4.17</FileVersion>
+    <AssemblyVersion>0.4.17</AssemblyVersion>
+    <InformationalVersion>0.4.17-dev</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>

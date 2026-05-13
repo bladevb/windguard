@@ -1,0 +1,22 @@
+{
+  "extends": "_bases/dell_ipmi",
+  "metadata": {
+    "model_family": ["PowerEdge R610", "PowerEdge R710", "PowerEdge R715"],
+    "author": "Windguard Official",
+    "description": "Dell 11th Gen rack servers (iDRAC 6). Adds 3rd-party PCIe card fan panic disable."
+  },
+  "protocols": {
+    "ipmi": {
+      "lifecycle": {
+        "initialization": [
+          {
+            "name": "Disable 3rd-Party PCIe Card Fan Panic",
+            "type": "ipmitool_raw",
+            "bytes": "0x30 0xce 0x00 0x16 0x05 0x00 0x00 0x00 0x05 0x00 0x01 0x00 0x00",
+            "critical": false
+          }
+        ]
+      }
+    }
+  }
+}
